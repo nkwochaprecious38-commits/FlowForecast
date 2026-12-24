@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import { PageHero } from '@/components/site/page-parts';
 import { Reveal, SectionHead } from '@/components/site/ui';
+import { TeamPortraits } from '@/components/site/art';
 import { FinalCta, SecurityBadges } from '@/components/site/home-sections';
 
 export const metadata: Metadata = { title: 'About' };
@@ -30,6 +31,7 @@ export default function About() {
           </div>
         </div>
       </section>
+      <section className="bg-white py-20"><div className="mx-auto grid max-w-[1000px] items-center gap-10 px-5 sm:px-8 md:grid-cols-2"><Reveal><TeamPortraits className="mx-auto max-w-[420px]" /></Reveal><Reveal><p className="eyebrow">Built for people</p><h2 className="mt-4 text-3xl font-bold leading-tight sm:text-4xl">Software that gives finance teams their time back</h2><p className="mt-4 text-lg text-muted">Behind every overdue invoice is a person deciding what to send next. FlowForecast takes the repetitive work off their plate so they can focus on the conversations that matter.</p></Reveal></div></section>
       <SecurityBadges />
       <FinalCta title="Ready to turn revenue into cash faster?" />
     </>

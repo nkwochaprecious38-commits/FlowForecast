@@ -1,5 +1,6 @@
 'use client';
 import Link from 'next/link';
+import { usePathname } from 'next/navigation';
 import { useEffect, useState } from 'react';
 import { ChevronDown, Menu, X } from 'lucide-react';
 import clsx from 'clsx';
@@ -30,12 +31,15 @@ export function Header() {
     const { data: sub } = sb.auth.onAuthStateChange((_e, s) => setSignedIn(!!s));
     return () => { window.removeEventListener('scroll', on); sub.subscription.unsubscribe(); };
   }, []);
+  const pathname = usePathname();
+  useEffect(() => { setMobile(false); }, [pathname]);
   useEffect(() => { document.body.style.overflow = mobile ? 'hidden' : ''; }, [mobile]);
 
   const trigger = 'flex items-center gap-1.5 text-[15px] text-white/90 hover:text-white transition-colors py-2';
   const group = (id: string) => ({ onMouseEnter: () => setOpen(id), onMouseLeave: () => setOpen(null) });
 
   return (
+    <>
     <header className={clsx('fixed inset-x-0 top-0 z-50 transition-all duration-300', scrolled || mobile ? 'bg-night/85 backdrop-blur-xl border-b border-white/10' : 'bg-transparent')}>
       <div className="mx-auto flex h-[76px] max-w-[1200px] items-center justify-between px-5 sm:px-8">
         <Link href="/" aria-label="FlowForecast home" className="shrink-0">
@@ -108,8 +112,9 @@ export function Header() {
         </button>
       </div>
 
+    </header>
       {mobile && (
-        <div className="fixed inset-x-0 bottom-0 top-[76px] overflow-y-auto bg-night px-6 pb-12 pt-4 lg:hidden">
+        <div className="fixed inset-x-0 bottom-0 top-[76px] z-40 overflow-y-auto bg-night px-6 pb-12 pt-4 lg:hidden" role="dialog" aria-label="Site menu">
           {[{ t: 'Products', items: PRODUCTS.map((p) => ({ h: `/product/${p.slug}`, l: p.name })) },
             { t: 'Solutions', items: SOLUTIONS.map((s) => ({ h: solutionHref(s), l: s.nav })) },
             { t: 'Resources', items: RESOURCES.map((r) => ({ h: r.href, l: r.t })) }].map((g) => (
@@ -118,7 +123,7 @@ export function Header() {
               <div className="pb-4 pl-1">{g.items.map((i) => <Link key={i.h} href={i.h} onClick={() => setMobile(false)} className="block py-2.5 text-[#b4c2cc]">{i.l}</Link>)}</div>
             </details>
           ))}
-          {[['/pricing', 'Pricing'], ['/about', 'About']].map(([h, l]) => (
+          {[['/pricing', 'Pricing'], ['/integrations', 'Integrations'], ['/blog', 'Blog'], ['/about', 'About'], ['/contact', 'Contact']].map(([h, l]) => (
             <Link key={h} href={h} onClick={() => setMobile(false)} className="block border-b border-white/10 py-4 text-lg font-medium text-white">{l}</Link>
           ))}
           <div className="mt-8 flex flex-col gap-3">
@@ -126,6 +131,6 @@ export function Header() {
           </div>
         </div>
       )}
-    </header>
+    </>
   );
 }

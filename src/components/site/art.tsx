@@ -39,3 +39,30 @@ export function InboxArt({ className = '' }: { className?: string }) {
     </svg>
   );
 }
+
+// Illustrated (not photographic) portraits of finance-team members. Decorative only: no names, quotes or claims attached.
+function Person({ skin, hair, shirt, bg, long = false, glasses = false }: { skin: string; hair: string; shirt: string; bg: string; long?: boolean; glasses?: boolean }) {
+  return (
+    <svg viewBox="0 0 240 280" role="img" aria-label="Illustration of a finance team member" className="h-full w-full">
+      <rect width="240" height="280" fill={bg} />
+      {long && <path d="M62 120c0-52 28-78 58-78s58 26 58 78v70H62z" fill={hair} />}
+      <path d="M30 280c0-52 38-82 90-82s90 30 90 82z" fill={shirt} />
+      <path d="M104 190h32v28c-10 8-22 8-32 0z" fill={skin} />
+      <ellipse cx="120" cy="124" rx="43" ry="50" fill={skin} />
+      {!long && <path d="M76 116c-4-44 22-64 48-64 28 0 46 22 42 64-10-22-24-30-46-30s-34 8-44 30z" fill={hair} />}
+      {long && <path d="M77 112c8-30 26-42 46-42s36 12 42 42c-14-14-28-20-44-20s-30 6-44 20z" fill={hair} />}
+      <circle cx="104" cy="128" r="3.6" fill="#1b2630" /><circle cx="136" cy="128" r="3.6" fill="#1b2630" />
+      {glasses && <g fill="none" stroke="#1b2630" strokeWidth="2.5"><rect x="88" y="117" width="31" height="22" rx="8" /><rect x="121" y="117" width="31" height="22" rx="8" /><path d="M119 128h2" /></g>}
+      <path d="M106 152c8 7 20 7 28 0" fill="none" stroke="#1b2630" strokeWidth="3" strokeLinecap="round" />
+    </svg>
+  );
+}
+
+export function TeamPortraits({ className = '' }: { className?: string }) {
+  return (
+    <div className={`grid grid-cols-2 gap-4 ${className}`}>
+      <div className="aspect-[6/7] overflow-hidden rounded-2xl"><Person skin="#c98f6b" hair="#1d1612" shirt="#30a2e9" bg="#d7eefe" long /></div>
+      <div className="mt-8 aspect-[6/7] overflow-hidden rounded-2xl"><Person skin="#8d5a3b" hair="#0f0d0c" shirt="#2c3e4a" bg="#eef3f6" glasses /></div>
+    </div>
+  );
+}
